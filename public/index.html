@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Weather Monitoring</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>IoT Weather Monitoring Station</h1>
+    <p class="subtitle">Temperature &amp; humidity collected from Open-Meteo every hour</p>
+  </header>
+
+  <main>
+    <section class="card" id="current-section">
+      <h2>Current Reading</h2>
+      <div class="current">
+        <div class="metric">
+          <span class="label">Temperature</span>
+          <span class="value" id="current-temp">--</span>
+        </div>
+        <div class="metric">
+          <span class="label">Humidity</span>
+          <span class="value" id="current-hum">--</span>
+        </div>
+      </div>
+      <p class="time" id="current-time">No reading yet</p>
+      <button id="fetch-now-btn">Fetch Now</button>
+      <p class="status" id="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Last 24 Hours <span class="count" id="count-24"></span></h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Date &amp; Time</th><th>Temperature (°C)</th><th>Humidity (%)</th><th></th></tr>
+        </thead>
+        <tbody id="readings-body">
+          <tr><td colspan="5" class="empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>All Stored Readings <span class="count" id="count-all"></span></h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Date &amp; Time</th><th>Temperature (°C)</th><th>Humidity (%)</th></tr>
+        </thead>
+        <tbody id="all-body">
+          <tr><td colspan="4" class="empty">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
